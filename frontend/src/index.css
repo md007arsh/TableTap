@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #faf9f6;
+  --color-surface: #ffffff;
+  --color-ink: #18181b;
+  --color-ink-muted: #52525b;
+  --color-ink-subtle: #71717a;
+  --color-line: #e7e5e4;
+  --color-line-strong: #d6d3d1;
+
+  --color-brand-50: #fff4ef;
+  --color-brand-100: #ffe4d6;
+  --color-brand-200: #ffc5a8;
+  --color-brand-300: #ff9d70;
+  --color-brand-400: #f9703b;
+  --color-brand-500: #e85523;
+  --color-brand-600: #cc4116;
+  --color-brand-700: #a63214;
+  --color-brand-800: #852a16;
+  --color-brand-900: #6d2616;
+
+  --color-sage-50: #f0fdf7;
+  --color-sage-100: #dcfce9;
+  --color-sage-600: #0f766e;
+  --color-sage-700: #115e59;
+
+  --shadow-soft: 0 1px 2px 0 rgb(24 24 27 / 0.04), 0 8px 24px -12px rgb(24 24 27 / 0.08);
+  --shadow-card: 0 1px 3px 0 rgb(24 24 27 / 0.05), 0 20px 45px -20px rgb(24 24 27 / 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgb(24 24 27 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(24 24 27 / 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

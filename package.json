@@ -1,0 +1,16 @@
+{
+  "name": "tabletap",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TableTap - Restaurant Ordering and Management Platform (Initial Auth & Landing Release)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "prisma:generate": "npm --prefix backend run prisma:generate",
+    "prisma:migrate": "npm --prefix backend run prisma:migrate",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  }
+}

@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// User roles scoped for future multi-role restaurant management (e.g. MANAGER, STAFF).
+enum UserRole {
+  OWNER
+}
+
+/// Purpose for one-time passcodes (extensible for PASSWORD_RESET in future stages).
+enum OtpPurpose {
+  VERIFY_EMAIL
+}
+
+/// Tenant record representing a restaurant on TableTap.
+/// Future modules (menus, tables, orders, payments) will reference restaurantId.
+model Restaurant {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  phone     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users User[]
+
+  @@map("restaurants")
+}
+
+/// Authenticated account belonging to a restaurant tenant.
+model User {
+  id              String     @id @default(cuid())
+  fullName        String
+  email           String     @unique
+  phone           String?
+  passwordHash    String
+  role            UserRole   @default(OWNER)
+  emailVerified   Boolean    @default(false)
+  emailVerifiedAt DateTime?
+  lastLoginAt     DateTime?
+  restaurantId    String
+  restaurant      Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  otps EmailOtp[]
+
+  @@index([restaurantId])
+  @@map("users")
+}
+
+/// Hashed single-use email OTP codes with cooldown, expiry, and attempt tracking.
+model EmailOtp {
+  id          String     @id @default(cuid())
+  email       String
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose     OtpPurpose @default(VERIFY_EMAIL)
+  codeHash    String
+  attempts    Int        @default(0)
+  maxAttempts Int        @default(5)
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  requestIp   String?
+  createdAt   DateTime   @default(now())
+
+  @@index([email, purpose, createdAt])
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_otps")
+}
